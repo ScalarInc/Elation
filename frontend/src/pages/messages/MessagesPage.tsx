@@ -39,7 +39,7 @@ export function MessagesPage() {
   })
 
   return (
-    <div className="flex h-[calc(100vh-73px)] overflow-hidden">
+    <div className="flex h-[calc(100dvh-65px)] overflow-hidden md:h-[calc(100dvh-73px)]">
       <ChatThread
         viewer="client"
         initialDraft={initialDraft}
@@ -49,10 +49,10 @@ export function MessagesPage() {
         onRetry={() => void thread.reload()}
         header={
           <div className="flex items-center gap-3">
-            <Avatar className="h-11 w-11">
+            <Avatar className="h-11 w-11 shrink-0">
               <AvatarFallback>{consultant?.avatarInitials ?? 'EX'}</AvatarFallback>
             </Avatar>
-            <div>
+            <div className="min-w-0">
               <p className="text-text text-sm font-semibold">{consultant?.name ?? 'Elation team'}</p>
               <p className="text-muted/70 text-[11px]">Your consultant · replies appear here instantly</p>
             </div>

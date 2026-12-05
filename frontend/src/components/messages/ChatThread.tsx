@@ -118,7 +118,7 @@ export function ChatThread({
 
   return (
     <section className="flex min-w-0 flex-1 flex-col">
-      <header className="border-border/10 flex items-center justify-between gap-3 border-b px-6 py-4">
+      <header className="border-border/10 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 sm:px-6 sm:py-4">
         {header}
         {connection === 'offline' && (
           <span className="text-warning flex items-center gap-1.5 text-xs font-semibold">
@@ -127,7 +127,7 @@ export function ChatThread({
         )}
       </header>
 
-      <div ref={scrollRef} className="flex-1 overflow-y-auto px-6 py-6">
+      <div ref={scrollRef} className="flex-1 overflow-y-auto px-3 py-4 sm:px-6 sm:py-6">
         {loading ? (
           <div className="flex justify-center py-10"><Spinner /></div>
         ) : error ? (
@@ -180,7 +180,7 @@ export function ChatThread({
                         ))}
                       <div
                         className={cn(
-                          'max-w-[70%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm',
+                          'max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm sm:max-w-[70%]',
                           mine ? 'bg-blush/70 text-ink rounded-br-md' : 'bg-surface-2 text-text rounded-bl-md',
                         )}
                       >
@@ -199,7 +199,7 @@ export function ChatThread({
         )}
       </div>
 
-      <div className="border-border/10 bg-surface border-t px-6 py-4">
+      <div className="border-border/10 bg-surface border-t px-3 py-3 sm:px-6 sm:py-4">
         <div className="border-border/15 bg-surface mx-auto flex max-w-3xl items-end gap-2 rounded-2xl border p-2">
           <textarea
             ref={textareaRef}
@@ -216,7 +216,7 @@ export function ChatThread({
             {sending ? <Spinner /> : <Send className="h-4 w-4" />}
           </Button>
         </div>
-        <p className="text-muted/60 mx-auto mt-2 max-w-3xl text-[10px]">
+        <p className="text-muted/60 mx-auto mt-2 hidden max-w-3xl text-[10px] sm:block">
           <kbd className="border-border/15 rounded border px-1">Enter</kbd> to send ·{' '}
           <kbd className="border-border/15 rounded border px-1">Shift + Enter</kbd> for a new line
         </p>
