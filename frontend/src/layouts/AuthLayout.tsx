@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Outlet, useNavigate } from 'react-router-dom'
+import { Outlet } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import slide1 from '@/assets/images/img_13.jpg'
 import slide2 from '@/assets/images/img_18.jpg'
@@ -27,7 +26,6 @@ const slides = [
 
 /** Shell for every /auth/* screen: photo carousel on the left, the screen's form on the right. */
 export function AuthLayout() {
-  const navigate = useNavigate()
   const [slideIdx, setSlideIdx] = useState(0)
 
   useEffect(() => {
@@ -62,19 +60,11 @@ export function AuthLayout() {
           </AnimatePresence>
           <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/40 to-ink/20" />
 
-          {/* Top row: brand wordmark + back button */}
+          {/* Top row: brand wordmark */}
           <div className="relative z-10 flex items-start justify-between p-8">
             <span className="font-display text-xl tracking-[0.3em] text-white/95">
               ELATION <span className="text-blush">X</span>
             </span>
-            <button
-              type="button"
-              onClick={() => navigate('/')}
-              className="flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-xs font-semibold tracking-wide text-white ring-1 ring-white/20 backdrop-blur transition hover:bg-white/25"
-            >
-              Back to website
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
           </div>
 
           {/* Bottom copy + dots */}
@@ -118,13 +108,6 @@ export function AuthLayout() {
             <span className="font-display text-base tracking-[0.3em] text-ink">
               ELATION <span className="text-blush-deep">X</span>
             </span>
-            <button
-              type="button"
-              onClick={() => navigate('/')}
-              className="text-xs font-semibold text-ink/60 hover:text-ink"
-            >
-              Back to website →
-            </button>
           </div>
 
           <div className="w-full max-w-md">
