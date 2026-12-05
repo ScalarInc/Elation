@@ -99,8 +99,8 @@ export function ProfilePage() {
       className="px-4 sm:px-6 lg:px-10 pb-16 pt-8"
     >
       {/* Header */}
-      <header className="bg-radial-fade shadow-card border-border/10 mb-8 flex flex-wrap items-center gap-6 rounded-3xl border p-6">
-        <Avatar className="h-24 w-24">
+      <header className="bg-radial-fade shadow-card border-border/10 mb-8 flex flex-wrap items-center gap-4 rounded-3xl border p-4 sm:gap-6 sm:p-6">
+        <Avatar className="h-16 w-16 sm:h-24 sm:w-24">
           <AvatarFallback className="text-2xl">
             {user?.avatarInitials ?? ''}
           </AvatarFallback>
@@ -109,8 +109,8 @@ export function ProfilePage() {
           <h1 className="font-display text-text text-3xl">{user?.name ?? 'Your profile'}</h1>
           <div className="text-muted mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs">
             {user?.email && (
-              <span className="flex items-center gap-1.5">
-                <Mail className="h-3.5 w-3.5" />
+              <span className="flex min-w-0 items-center gap-1.5 break-all">
+                <Mail className="h-3.5 w-3.5 shrink-0" />
                 {user.email}
               </span>
             )}
@@ -127,7 +127,7 @@ export function ProfilePage() {
               </span>
             )}
           </div>
-          <div className="mt-3 flex items-center gap-2">
+          <div className="mt-3 flex flex-wrap items-center gap-2">
             {user?.clientRole && <Badge variant="accent">{user.clientRole}</Badge>}
             {user?.accessExpiresAt && (
               <Badge variant="sage">Access until {formatDate(user.accessExpiresAt)}</Badge>

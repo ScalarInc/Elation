@@ -23,7 +23,7 @@ function ElationDecidesChip({ eventId, qid }: { eventId: string; qid: string }) 
       type="button"
       onClick={() => setDecides(eventId, qid, !isOn)}
       className={cn(
-        'group inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition',
+        'group inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-2 text-[11px] font-semibold transition',
         isOn
           ? 'border-accent bg-accent text-accent-fg shadow-sm'
           : 'border-border/20 text-muted hover:border-accent/40 hover:bg-accent/5 hover:text-text',
@@ -137,14 +137,14 @@ function DimensionsField({ eventId, question }: Props) {
 
   return (
     <div className="flex items-end gap-2">
-      <div className="flex flex-col gap-1.5">
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-none">
         <span className="text-muted/70 text-[10px] font-bold uppercase tracking-widest">Width (ft)</span>
-        <Input type="number" min={0} value={raw?.w ?? ''} onChange={(e) => setPart('w', e.target.value)} className="w-32" />
+        <Input type="number" min={0} value={raw?.w ?? ''} onChange={(e) => setPart('w', e.target.value)} className="w-full sm:w-32" />
       </div>
       <span className="text-muted mb-2 text-lg">×</span>
-      <div className="flex flex-col gap-1.5">
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-none">
         <span className="text-muted/70 text-[10px] font-bold uppercase tracking-widest">Depth (ft)</span>
-        <Input type="number" min={0} value={raw?.d ?? ''} onChange={(e) => setPart('d', e.target.value)} className="w-32" />
+        <Input type="number" min={0} value={raw?.d ?? ''} onChange={(e) => setPart('d', e.target.value)} className="w-full sm:w-32" />
       </div>
     </div>
   )

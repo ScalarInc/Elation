@@ -101,14 +101,14 @@ function Hero({ event }: { event: ClientEvent }) {
   const days = daysUntil(event.date)
 
   return (
-    <div className="shadow-card relative h-72 overflow-hidden rounded-3xl">
-      <img src={event.coverImage} alt={event.name} className="h-full w-full object-cover" />
+    <div className="shadow-card relative min-h-72 overflow-hidden rounded-3xl">
+      <img src={event.coverImage} alt={event.name} className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/10" />
 
-      <div className="absolute inset-0 flex flex-col justify-between p-8 text-white">
+      <div className="relative flex min-h-72 flex-col justify-between gap-6 p-5 text-white sm:p-8">
         <Link
           to="/events"
-          className="inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-[11px] font-semibold tracking-wide backdrop-blur transition hover:bg-white/25"
+          className="inline-flex min-h-9 w-fit items-center gap-2 rounded-full bg-white/15 px-3.5 py-2 text-[11px] font-semibold tracking-wide backdrop-blur transition hover:bg-white/25"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           All events
@@ -122,7 +122,7 @@ function Hero({ event }: { event: ClientEvent }) {
             {event.status === 'draft' && <Badge variant="warning">Draft</Badge>}
             {event.status === 'past' && <Badge variant="outline" className="text-white/80 border-white/30">Past</Badge>}
           </div>
-          <h1 className="font-display mt-2 text-4xl">{event.concept ?? event.name}</h1>
+          <h1 className="font-display mt-2 break-words text-3xl sm:text-4xl">{event.concept ?? event.name}</h1>
           <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1 text-xs text-white/85">
             <span className="flex items-center gap-1.5">
               <Calendar className="h-3.5 w-3.5" />
@@ -230,7 +230,7 @@ function OverviewTab({ event }: { event: ClientEvent }) {
             <p className="text-muted/70 text-[10px] font-bold tracking-widest">OVERALL PROGRESS</p>
             <p className="font-display text-text mt-1 text-2xl">{pct}% ready</p>
           </div>
-          <div className="min-w-[240px] flex-1 sm:max-w-md">
+          <div className="w-full flex-1 sm:w-auto sm:min-w-[240px] sm:max-w-md">
             <Progress value={pct} />
           </div>
           <Button asChild>
@@ -395,7 +395,7 @@ function QuestionnaireSummary({ eventId }: { eventId: string }) {
               {done} of {total} categories complete · {started} started
             </p>
           </div>
-          <div className="min-w-[240px] flex-1 sm:max-w-md">
+          <div className="w-full flex-1 sm:w-auto sm:min-w-[240px] sm:max-w-md">
             <Progress value={overall} />
           </div>
           <Button asChild>

@@ -197,12 +197,12 @@ export function QuestionnairePage() {
     <div className="bg-bg text-text flex min-h-screen flex-col">
       {/* Top bar */}
       <header className="border-border/10 bg-bg/85 sticky top-0 z-30 flex items-center justify-between gap-4 border-b px-4 py-3 backdrop-blur md:px-8">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 flex-1 items-center gap-3">
           <button
             type="button"
             onClick={() => navigate(`/events/${event.id}`)}
             aria-label="Close and save"
-            className="border-border/15 bg-surface hover:border-accent/40 hover:bg-accent/5 flex h-9 w-9 items-center justify-center rounded-xl border transition"
+            className="border-border/15 bg-surface hover:border-accent/40 hover:bg-accent/5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition"
           >
             <X className="h-4 w-4" />
           </button>
@@ -216,8 +216,10 @@ export function QuestionnairePage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-3 md:gap-5">
-          <SavedIndicator ts={lastSavedAt} />
+        <div className="flex shrink-0 items-center gap-3 md:gap-5">
+          <span className="hidden min-[400px]:inline">
+            <SavedIndicator ts={lastSavedAt} />
+          </span>
           <div className="hidden items-center gap-3 md:flex">
             <div className="text-right">
               <p className="text-muted/70 text-[9px] font-bold uppercase tracking-widest">
@@ -236,7 +238,7 @@ export function QuestionnairePage() {
               <button
                 type="button"
                 aria-label="Show categories"
-                className="border-border/15 bg-surface hover:border-accent/40 flex h-9 w-9 items-center justify-center rounded-xl border transition lg:hidden"
+                className="border-border/15 bg-surface hover:border-accent/40 flex h-10 w-10 items-center justify-center rounded-xl border transition lg:hidden"
               >
                 <Menu className="h-4 w-4" />
               </button>
@@ -374,7 +376,7 @@ export function QuestionnairePage() {
                 variant="outline"
                 onClick={() => prev && setActive(prev.slug)}
                 disabled={!prev}
-                className="min-w-[8rem]"
+                className="min-w-0 flex-1 sm:min-w-[8rem] sm:flex-none"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span className="hidden sm:inline">Previous chapter</span>
@@ -382,12 +384,12 @@ export function QuestionnairePage() {
               </Button>
 
               {isLastCategory ? (
-                <Button onClick={() => navigate(`/events/${event.id}`)} className="min-w-[8rem]">
+                <Button onClick={() => navigate(`/events/${event.id}`)} className="min-w-0 flex-1 sm:min-w-[8rem] sm:flex-none">
                   {allDone ? 'Finish & review' : 'Save & review'}
                   <Check className="h-4 w-4" />
                 </Button>
               ) : (
-                <Button onClick={() => next && setActive(next.slug)} className="min-w-[8rem]">
+                <Button onClick={() => next && setActive(next.slug)} className="min-w-0 flex-1 sm:min-w-[8rem] sm:flex-none">
                   <span className="hidden sm:inline">Next chapter</span>
                   <span className="sm:hidden">Next</span>
                   <ArrowRight className="h-4 w-4" />

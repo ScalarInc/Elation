@@ -509,8 +509,8 @@ function LineRow({
       exit={{ opacity: 0, y: -4 }}
       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        // Phones drop the thumbnail and subtotal columns so the item name keeps room.
-        'border-border/10 grid grid-cols-[1fr_auto_auto_auto] items-center gap-2 rounded-2xl border p-3 transition sm:grid-cols-[auto_1fr_auto_auto_auto_auto] sm:gap-4',
+        // Phones: name on its own row, controls below; thumbnail and subtotal return from sm up.
+        'border-border/10 grid grid-cols-[1fr_auto_auto] items-center gap-x-2 gap-y-2 rounded-2xl border p-3 transition sm:grid-cols-[auto_1fr_auto_auto_auto_auto] sm:gap-4',
         dimmed && 'opacity-55',
       )}
     >
@@ -519,7 +519,7 @@ function LineRow({
         alt=""
         className="hidden h-12 w-12 shrink-0 rounded-xl object-cover sm:block"
       />
-      <div className="min-w-0">
+      <div className="col-span-3 min-w-0 sm:col-span-1">
         <p className="text-text truncate text-sm font-semibold">{item.name}</p>
         <p className="text-muted/70 truncate text-[11px]">
           {item.colour}
@@ -534,7 +534,7 @@ function LineRow({
           const next = Number(e.target.value)
           if (Number.isFinite(next) && next >= 0) onQty(next)
         }}
-        className="h-9 w-16 px-2 text-right text-sm tabular-nums sm:w-20 sm:px-4"
+        className="h-9 w-20 justify-self-start text-right text-sm tabular-nums"
       />
       <div className="text-muted/70 hidden text-right text-[11px] sm:block">
         <p className="text-[10px] font-bold uppercase tracking-widest">Subtotal</p>
@@ -820,12 +820,12 @@ export function BudgetPage() {
         {/* Main column */}
         <div className="space-y-6 lg:col-span-2">
           <div className="bg-bg/80 sticky top-0 z-10 -mx-2 flex flex-wrap items-end justify-between gap-4 rounded-2xl px-2 py-3 backdrop-blur">
-            <div>
+            <div className="min-w-0 max-w-full">
               <div className="mb-2 flex items-center gap-2">
-                <Button variant="ghost" size="sm" asChild className="-ml-2">
+                <Button variant="ghost" size="sm" asChild className="-ml-2 max-w-full">
                   <Link to={`/events/${event.id}`}>
-                    <ArrowLeft className="h-4 w-4" />
-                    {event.concept ?? event.name}
+                    <ArrowLeft className="h-4 w-4 shrink-0" />
+                    <span className="truncate">{event.concept ?? event.name}</span>
                   </Link>
                 </Button>
               </div>
@@ -844,8 +844,8 @@ export function BudgetPage() {
                 <RotateCcw className="h-4 w-4" />
                 Undo changes
               </Button>
-              <Button onClick={requestQuote} disabled={requesting}>
-                <Send className="h-4 w-4" />
+              <Button onClick={requestQuote} disabled={requesting} className="whitespace-normal text-left">
+                <Send className="h-4 w-4 shrink-0" />
                 {requesting ? 'Sending…' : 'Request a quote from Elation'}
               </Button>
             </div>
@@ -853,9 +853,9 @@ export function BudgetPage() {
 
           {/* Budget target editor */}
           <Card>
-            <CardContent className="p-6">
+            <CardContent className="p-4 sm:p-6">
               <div className="flex flex-wrap items-end justify-between gap-4">
-                <div>
+                <div className="min-w-0">
                   <p className="text-muted/70 text-[10px] font-bold uppercase tracking-widest">
                     Your target budget
                   </p>
@@ -871,7 +871,7 @@ export function BudgetPage() {
                         const n = Number(e.target.value)
                         if (Number.isFinite(n)) editBudget(n)
                       }}
-                      className="font-display text-text w-56 bg-transparent text-4xl tabular-nums outline-none focus:text-accent"
+                      className="font-display text-text w-full min-w-0 max-w-[14rem] bg-transparent text-3xl tabular-nums outline-none focus:text-accent sm:text-4xl"
                     />
                   </div>
                   <p className="text-muted/70 mt-1 text-xs">
@@ -910,9 +910,9 @@ export function BudgetPage() {
 
               return (
                 <Card key={category}>
-                  <CardContent className="p-6">
-                    <div className="mb-4 flex items-center justify-between">
-                      <div className="flex items-baseline gap-3">
+                  <CardContent className="p-4 sm:p-6">
+                    <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-baseline gap-x-3">
                         <h2 className="font-display text-text text-xl">
                           {category}
                         </h2>

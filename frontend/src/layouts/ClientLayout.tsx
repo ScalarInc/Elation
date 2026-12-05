@@ -46,7 +46,7 @@ const nav = [
 function SidebarNav({ user, onNavigate }: { user: ClientUser | null; onNavigate?: () => void }) {
   const signOut = useSignOut()
   return (
-    <aside className="bg-sage-veil relative flex h-full w-64 shrink-0 flex-col text-ink dark:text-cream">
+    <aside className="bg-sage-veil relative flex h-full w-64 shrink-0 flex-col overflow-y-auto text-ink dark:text-cream">
       <div className="px-6 pt-8 pb-6">
         <span className="font-display text-lg tracking-[0.3em] text-ink dark:text-cream">
           ELATION <span className="text-blush-deep dark:text-blush">X</span>
@@ -89,7 +89,7 @@ function SidebarNav({ user, onNavigate }: { user: ClientUser | null; onNavigate?
           type="button"
           onClick={signOut}
           aria-label="Log out"
-          className="rounded-lg p-1.5 opacity-70 transition hover:bg-white/25 hover:opacity-100"
+          className="flex h-9 w-9 items-center justify-center rounded-lg opacity-70 transition hover:bg-white/25 hover:opacity-100"
         >
           <LogOut className="h-3.5 w-3.5" />
         </button>
@@ -121,7 +121,7 @@ function TopBar({ user }: { user: ClientUser | null }) {
       </Sheet>
 
       {/* Search */}
-      <div className="border-border/10 hover:border-border/25 flex flex-1 items-center gap-2 rounded-xl border bg-surface px-3 py-2 transition md:w-96 md:flex-none">
+      <div className="border-border/10 hover:border-border/25 hidden min-w-0 flex-1 items-center gap-2 rounded-xl border bg-surface px-3 py-2 transition min-[400px]:flex md:w-96 md:flex-none">
         <Search className="h-4 w-4 text-muted/60" />
         <input
           placeholder="Search events, moodboards, inventory…"
@@ -182,10 +182,10 @@ export function ClientLayout() {
   const user = useCurrentUser()
   return (
     <div className="bg-bg flex min-h-screen text-text">
-      <div className="hidden md:block">
+      <div className="sticky top-0 hidden h-screen shrink-0 md:block">
         <SidebarNav user={user} />
       </div>
-      <div className="flex flex-1 flex-col overflow-x-hidden">
+      <div className="flex min-w-0 flex-1 flex-col overflow-x-hidden">
         <TopBar user={user} />
         <main className="flex-1 pb-12">
           <Outlet />

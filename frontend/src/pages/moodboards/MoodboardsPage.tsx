@@ -74,13 +74,13 @@ export function MoodboardsPage() {
             Every concept Elation has drafted for your events — kept in one place.
           </p>
         </div>
-        <div className="flex items-center gap-3">
-          <label className="text-muted flex items-center gap-2 text-xs font-semibold uppercase tracking-widest">
+        <div className="flex w-full min-w-0 items-center gap-3 sm:w-auto">
+          <label className="text-muted flex w-full min-w-0 items-center gap-2 text-xs font-semibold uppercase tracking-widest">
             Event
             <select
               value={eventFilter}
               onChange={(e) => setEventFilter(e.target.value)}
-              className="border-border/15 bg-surface text-text focus:border-accent h-9 rounded-lg border px-3 text-xs outline-none"
+              className="border-border/15 bg-surface text-text focus:border-accent h-10 min-w-0 flex-1 rounded-lg border px-3 text-xs outline-none sm:max-w-xs"
             >
               <option value="all">All events</option>
               {events.map((e) => (

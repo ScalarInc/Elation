@@ -56,14 +56,14 @@ export function CountdownCard({ event }: { event: ClientEvent }) {
           </p>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:gap-4">
           {past ? (
-            <span className="font-display text-2xl italic text-muted">A memory now.</span>
+            <span className="font-display col-span-3 text-2xl italic text-muted">A memory now.</span>
           ) : (
             units.map(({ value, label }) => (
               <div
                 key={label}
-                className="flex min-w-[68px] flex-col items-center rounded-2xl border border-border/10 bg-surface/60 px-4 py-3 backdrop-blur"
+                className="flex min-w-0 flex-col items-center rounded-2xl border border-border/10 bg-surface/60 px-2 py-3 backdrop-blur sm:min-w-[68px] sm:px-4"
               >
                 <span className="font-display text-text text-3xl tabular-nums">
                   {String(value).padStart(2, '0')}

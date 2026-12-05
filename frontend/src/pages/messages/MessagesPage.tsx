@@ -39,7 +39,7 @@ export function MessagesPage() {
   })
 
   return (
-    <div className="flex h-[calc(100dvh-65px)] overflow-hidden md:h-[calc(100dvh-73px)]">
+    <div className="-mb-12 flex h-[calc(100dvh-65px)] overflow-hidden md:h-[calc(100dvh-73px)]">
       <ChatThread
         viewer="client"
         initialDraft={initialDraft}

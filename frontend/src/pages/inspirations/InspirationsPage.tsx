@@ -220,7 +220,7 @@ export function InspirationsPage() {
                   whileTap={{ scale: 0.95 }}
                   onClick={() => setSelectedType(t)}
                   className={cn(
-                    'rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-wide transition',
+                    'min-h-9 rounded-full px-3.5 py-2 text-[11px] font-semibold tracking-wide transition',
                     active
                       ? 'bg-accent text-accent-fg shadow-sm'
                       : 'bg-surface text-muted border-border/10 hover:text-text border',
@@ -243,7 +243,7 @@ export function InspirationsPage() {
                     whileTap={{ scale: 0.95 }}
                     onClick={() => toggleStyle(s)}
                     className={cn(
-                      'rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-widest transition',
+                      'min-h-8 rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest transition',
                       active
                         ? 'bg-accent text-accent-fg shadow-sm'
                         : 'bg-surface-2 text-muted hover:text-text border border-border/10',
@@ -257,7 +257,7 @@ export function InspirationsPage() {
           )}
 
           {/* Budget tier segmented */}
-          <div className="border-border/10 bg-surface flex items-center gap-0.5 rounded-full border p-0.5">
+          <div className="border-border/10 bg-surface flex w-full items-center gap-0.5 rounded-full border p-0.5 sm:w-auto">
             {BUDGET_TIERS.map((t) => {
               const active = budgetTier === t
               return (
@@ -265,7 +265,7 @@ export function InspirationsPage() {
                   key={t}
                   onClick={() => setBudgetTier(t)}
                   className={cn(
-                    'rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-widest transition',
+                    'min-h-8 min-w-0 flex-1 rounded-full px-2 py-1.5 text-[10px] font-bold uppercase tracking-wider transition sm:flex-none sm:px-3 sm:tracking-widest',
                     active
                       ? 'bg-accent text-accent-fg'
                       : 'text-muted hover:text-text',
@@ -279,7 +279,7 @@ export function InspirationsPage() {
 
           {/* Palette swatches */}
           {allPaletteHexes.length > 0 && (
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-muted/70 text-[10px] font-bold uppercase tracking-widest">
                 Palette
               </span>
@@ -320,7 +320,7 @@ export function InspirationsPage() {
               onClick={() => setView('masonry')}
               aria-label="Masonry view"
               className={cn(
-                'flex h-7 w-7 items-center justify-center rounded-full transition',
+                'flex h-9 w-9 items-center justify-center rounded-full transition',
                 view === 'masonry'
                   ? 'bg-accent text-accent-fg'
                   : 'text-muted hover:text-text',
@@ -332,7 +332,7 @@ export function InspirationsPage() {
               onClick={() => setView('grid')}
               aria-label="Grid view"
               className={cn(
-                'flex h-7 w-7 items-center justify-center rounded-full transition',
+                'flex h-9 w-9 items-center justify-center rounded-full transition',
                 view === 'grid'
                   ? 'bg-accent text-accent-fg'
                   : 'text-muted hover:text-text',
