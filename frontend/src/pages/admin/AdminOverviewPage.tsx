@@ -27,7 +27,7 @@ export function AdminOverviewPage() {
     }
   }, [])
 
-  if (error) return <div className="px-10 pt-8"><EmptyState icon={<Users className="h-6 w-6" />} title="Couldn't load the overview" description={error} /></div>
+  if (error) return <div className="px-4 pt-6 sm:px-6 lg:px-10 lg:pt-8"><EmptyState icon={<Users className="h-6 w-6" />} title="Couldn't load the overview" description={error} /></div>
 
   const o = data?.overview
   const kpis = [
@@ -41,7 +41,7 @@ export function AdminOverviewPage() {
   ]
 
   return (
-    <div className="space-y-6 px-10 pb-12 pt-8">
+    <div className="space-y-6 px-4 pb-12 pt-6 sm:px-6 lg:px-10 lg:pt-8">
       <header>
         <h1 className="font-display text-text text-3xl">Overview</h1>
         <p className="text-muted/70 mt-1 text-sm">Where every client stands, at a glance.</p>

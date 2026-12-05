@@ -80,7 +80,7 @@ export function AdminInventoryPage() {
   const provisionalCount = (items ?? []).filter((i) => i.isActive && i.isProvisionalPrice).length
 
   return (
-    <div className="px-10 pb-12 pt-8">
+    <div className="px-4 pb-12 pt-6 sm:px-6 lg:px-10 lg:pt-8">
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-text text-3xl">Inventory</h1>
@@ -113,7 +113,7 @@ export function AdminInventoryPage() {
             <option key={c}>{c}</option>
           ))}
         </select>
-        <label className="border-border/10 bg-surface flex w-72 items-center gap-2 rounded-xl border px-3 py-2">
+        <label className="border-border/10 bg-surface flex w-full items-center gap-2 rounded-xl border px-3 py-2 sm:w-72">
           <Search className="text-muted/60 h-4 w-4" />
           <input
             value={search}
@@ -151,9 +151,9 @@ export function AdminInventoryPage() {
         />
       ) : (
         <Card>
-          <CardContent className="p-0">
-            <table className="w-full text-left text-sm">
-              <thead className="text-muted/70 border-border/10 border-b text-[10px] font-bold uppercase tracking-widest">
+          <CardContent className="overflow-x-auto p-0">
+            <table className="w-full min-w-[720px] text-left text-sm">
+              <thead className="text-muted/70 border-border/10 whitespace-nowrap border-b text-[10px] font-bold uppercase tracking-widest">
                 <tr>
                   <th className="px-5 py-3">Item</th>
                   <th className="px-5 py-3">Category</th>

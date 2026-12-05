@@ -54,13 +54,13 @@ export function AdminConsultationsPage() {
   const visible = (rows ?? []).filter((r) => !q || r.clientName.toLowerCase().includes(q) || r.clientEmail.toLowerCase().includes(q))
 
   return (
-    <div className="px-10 pb-12 pt-8">
+    <div className="px-4 pb-12 pt-6 sm:px-6 lg:px-10 lg:pt-8">
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-text text-3xl">Consultations</h1>
           <p className="text-muted/70 mt-1 text-sm">Each client's progress, quote requests and follow-ups.</p>
         </div>
-        <label className="border-border/10 bg-surface flex w-72 items-center gap-2 rounded-xl border px-3 py-2">
+        <label className="border-border/10 bg-surface flex w-full items-center gap-2 rounded-xl border px-3 py-2 sm:w-72">
           <Search className="text-muted/60 h-4 w-4" />
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search clients"
             className="text-text placeholder:text-muted/50 w-full bg-transparent text-sm outline-none" />
@@ -84,10 +84,10 @@ export function AdminConsultationsPage() {
               <Card key={r.clientId}>
                 <CardContent className="p-0">
                   <button type="button" onClick={() => setOpen(expanded ? null : r.clientId)}
-                    className="flex w-full items-center gap-4 px-5 py-4 text-left" aria-expanded={expanded}>
+                    className="flex w-full items-center gap-4 px-4 py-4 text-left sm:px-5" aria-expanded={expanded}>
                     <div className="min-w-0 flex-1">
                       <p className="text-text font-semibold">{r.clientName}</p>
-                      <p className="text-muted/70 text-xs">
+                      <p className="text-muted/70 break-words text-xs">
                         {r.clientEmail} · {r.consultantName ?? 'No consultant'} · access until {formatDate(r.accessExpiresAt)}
                       </p>
                     </div>
@@ -101,7 +101,7 @@ export function AdminConsultationsPage() {
                   </button>
 
                   {expanded && (
-                    <div className="border-border/10 grid grid-cols-1 gap-6 border-t p-5 lg:grid-cols-2">
+                    <div className="border-border/10 grid grid-cols-1 gap-6 border-t p-4 sm:p-5 lg:grid-cols-2">
                       <div className="space-y-5">
                         <div>
                           <p className="text-muted/70 mb-2 text-[10px] font-bold uppercase tracking-widest">Events</p>
@@ -113,7 +113,7 @@ export function AdminConsultationsPage() {
                                 <li key={e.id} className="border-border/10 rounded-xl border p-3 text-sm">
                                   <p className="text-text font-semibold">{e.name} <span className="text-muted font-normal">· {e.type}</span></p>
                                   <p className="text-muted/70 text-xs">{formatDate(e.date)} · {e.guests} guests · {formatBudget(e.budgetPkr)}</p>
-                                  <div className="mt-2 flex gap-1.5">
+                                  <div className="mt-2 flex flex-wrap gap-1.5">
                                     {MODULES.map((m) => (
                                       <span key={m} className={cn('rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest', STEP_STYLE[e.progress[m]])}>
                                         {m}

@@ -133,11 +133,11 @@ function Editor({
         </DialogDescription>
       </DialogHeader>
 
-      <section className="grid grid-cols-2 gap-4 pt-2">
-        <Field label="Name" className="col-span-2">
+      <section className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2">
+        <Field label="Name" className="sm:col-span-2">
           <Input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
         </Field>
-        <Field label="Summary" className="col-span-2">
+        <Field label="Summary" className="sm:col-span-2">
           <Textarea rows={3} value={draft.summary} onChange={(e) => setDraft({ ...draft, summary: e.target.value })} />
         </Field>
         <Field label="Style tags (comma-separated)">
@@ -151,7 +151,7 @@ function Editor({
             ))}
           </div>
         </Field>
-        <Field label="Suited to event types" className="col-span-2">
+        <Field label="Suited to event types" className="sm:col-span-2">
           <div className="flex flex-wrap gap-1.5">
             {EVENT_TYPES.map((t) => (
               <button
@@ -188,7 +188,7 @@ function Editor({
             Featured
           </label>
         </div>
-        <div className="col-span-2 flex justify-end">
+        <div className="sm:col-span-2 flex justify-end">
           <Button onClick={saveDetails} disabled={saving}>{saving ? 'Saving…' : current ? 'Save details' : 'Create concept'}</Button>
         </div>
       </section>

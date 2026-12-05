@@ -65,12 +65,12 @@ export function InviteClientDialog({ onInvited }: { onInvited: (result: InviteRe
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-2 gap-4 pt-2">
-          {serverError && <p className="text-danger col-span-2 text-xs">{serverError}</p>}
-          <Field label="Full name" error={errors.name?.message} className="col-span-2">
+        <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2">
+          {serverError && <p className="text-danger sm:col-span-2 text-xs">{serverError}</p>}
+          <Field label="Full name" error={errors.name?.message} className="sm:col-span-2">
             <Input autoFocus {...register('name')} />
           </Field>
-          <Field label="Email" error={errors.email?.message} className="col-span-2">
+          <Field label="Email" error={errors.email?.message} className="sm:col-span-2">
             <Input type="email" {...register('email')} />
           </Field>
           <Field label="Phone (optional)" error={errors.phone?.message}>
@@ -82,7 +82,7 @@ export function InviteClientDialog({ onInvited }: { onInvited: (result: InviteRe
           <Field label="Access period (days)" error={errors.accessDays?.message}>
             <Input type="number" min={1} max={365} {...register('accessDays')} />
           </Field>
-          <div className="col-span-2 flex justify-end gap-2 pt-2">
+          <div className="sm:col-span-2 flex justify-end gap-2 pt-2">
             <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
               Cancel
             </Button>

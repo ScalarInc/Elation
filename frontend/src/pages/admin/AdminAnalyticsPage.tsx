@@ -22,7 +22,7 @@ export function AdminAnalyticsPage() {
   }, [])
 
   return (
-    <div className="space-y-6 px-10 pb-12 pt-8">
+    <div className="space-y-6 px-4 pb-12 pt-6 sm:px-6 lg:px-10 lg:pt-8">
       <header>
         <h1 className="font-display text-text text-3xl">Analytics</h1>
         <p className="text-muted/70 mt-1 text-sm">Client preferences, budgets and consultation trends.</p>

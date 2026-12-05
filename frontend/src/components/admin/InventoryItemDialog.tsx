@@ -108,8 +108,8 @@ function ItemForm({
         </DialogDescription>
       </DialogHeader>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-2 gap-4 pt-2">
-        <Field label="Name" error={errors.name?.message} className="col-span-2">
+      <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2">
+        <Field label="Name" error={errors.name?.message} className="sm:col-span-2">
           <Input autoFocus {...register('name')} />
         </Field>
         <Field label="Category">
@@ -134,10 +134,10 @@ function ItemForm({
         <Field label="Material (optional)">
           <Input {...register('material')} />
         </Field>
-        <Field label="Tags (comma-separated)" className="col-span-2">
+        <Field label="Tags (comma-separated)" className="sm:col-span-2">
           <Input placeholder="stage, lounge, romantic" {...register('tags')} />
         </Field>
-        <Field label="Photo (JPEG, PNG or WebP, up to 5 MB)" className="col-span-2">
+        <Field label="Photo (JPEG, PNG or WebP, up to 5 MB)" className="sm:col-span-2">
           <label className="border-border/20 hover:border-accent/50 text-muted flex cursor-pointer items-center gap-2 rounded-xl border border-dashed px-4 py-3 text-sm">
             <ImagePlus className="h-4 w-4" />
             {image ? image.name : item?.imageUrl ? 'Replace current photo' : 'Choose a photo'}
@@ -149,7 +149,7 @@ function ItemForm({
             />
           </label>
         </Field>
-        <div className="col-span-2 flex justify-end gap-2 pt-2">
+        <div className="sm:col-span-2 flex justify-end gap-2 pt-2">
           <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
           <Button type="submit" disabled={isSubmitting}>{isSubmitting ? 'Saving…' : 'Save'}</Button>
         </div>
