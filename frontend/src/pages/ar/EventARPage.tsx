@@ -18,7 +18,7 @@ const WEDDING_SET_TYPES: EventType[] = ['Baraat', 'Walima', 'Mehndi']
 
 function ARNotFound() {
   return (
-    <div className="px-10 pb-12 pt-8">
+    <div className="px-4 sm:px-6 lg:px-10 pb-12 pt-8">
       <Card>
         <CardContent className="flex flex-col items-center gap-3 py-16 text-center">
           <h1 className="font-display text-2xl">Event not found</h1>
@@ -60,7 +60,7 @@ export function EventARPage() {
   if (!event) return <ARNotFound />
 
   return (
-    <div className="space-y-8 px-10 pb-16 pt-8">
+    <div className="space-y-8 px-4 sm:px-6 lg:px-10 pb-16 pt-8">
       <motion.div
         initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}

@@ -23,7 +23,7 @@ export function ARPage() {
   }, [])
 
   return (
-    <div className="space-y-8 px-10 pb-16 pt-8">
+    <div className="space-y-8 px-4 sm:px-6 lg:px-10 pb-16 pt-8">
       <ARHero image={img_04} />
 
       <section>

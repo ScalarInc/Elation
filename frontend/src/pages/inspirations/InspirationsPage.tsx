@@ -181,7 +181,7 @@ export function InspirationsPage() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: 'easeOut' }}
-        className="px-10 pt-10"
+        className="px-4 sm:px-6 lg:px-10 pt-10"
       >
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_1fr]">
           <div className="flex flex-col justify-center">
@@ -208,7 +208,7 @@ export function InspirationsPage() {
       </motion.section>
 
       {/* Filter bar */}
-      <div className="bg-bg/80 sticky top-16 z-20 mt-10 border-y border-border/10 px-10 py-4 backdrop-blur">
+      <div className="bg-bg/80 sticky top-16 z-20 mt-10 border-y border-border/10 px-4 sm:px-6 lg:px-10 py-4 backdrop-blur">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           {/* Event type chips */}
           <div className="flex flex-wrap items-center gap-1.5">
@@ -345,7 +345,7 @@ export function InspirationsPage() {
       </div>
 
       {/* Grid */}
-      <div className="px-10 pt-8">
+      <div className="px-4 sm:px-6 lg:px-10 pt-8">
         {loading ? (
           <div className="flex items-center justify-center py-20">
             <Spinner size="lg" />

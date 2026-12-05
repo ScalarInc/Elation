@@ -81,7 +81,7 @@ type TabKey = (typeof TAB_KEYS)[number]
 
 function EventNotFound() {
   return (
-    <div className="px-10 pb-12 pt-8">
+    <div className="px-4 sm:px-6 lg:px-10 pb-12 pt-8">
       <Card>
         <CardContent className="flex flex-col items-center gap-3 py-16 text-center">
           <h1 className="font-display text-2xl">Event not found</h1>
@@ -507,7 +507,7 @@ export function EventDetailPage() {
   }
 
   return (
-    <div className="px-10 pb-12 pt-8">
+    <div className="px-4 sm:px-6 lg:px-10 pb-12 pt-8">
       <Hero event={event} />
 
       <Tabs value={tab} onValueChange={setTab} className="mt-8">

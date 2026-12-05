@@ -157,7 +157,7 @@ function sortedCategoriesFromLines(
 
 function EventNotFound() {
   return (
-    <div className="px-10 pb-12 pt-8">
+    <div className="px-4 sm:px-6 lg:px-10 pb-12 pt-8">
       <Card>
         <CardContent className="flex flex-col items-center gap-3 py-16 text-center">
           <span className="bg-accent/15 text-accent flex h-14 w-14 items-center justify-center rounded-2xl">
@@ -748,7 +748,7 @@ export function BudgetPage() {
 
   if (loading || event === undefined) {
     return (
-      <div className="px-10 pb-12 pt-8">
+      <div className="px-4 sm:px-6 lg:px-10 pb-12 pt-8">
         <Skeleton className="h-10 w-64" />
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div className="space-y-4 lg:col-span-2">
@@ -769,7 +769,7 @@ export function BudgetPage() {
 
   if (loadError) {
     return (
-      <div className="px-10 pb-12 pt-8">
+      <div className="px-4 sm:px-6 lg:px-10 pb-12 pt-8">
         <EmptyState
           icon={<Wallet className="h-6 w-6" />}
           title="Couldn't load this budget"
@@ -783,7 +783,7 @@ export function BudgetPage() {
   // Empty state — nothing added yet.
   if (!started) {
     return (
-      <div className="px-10 pb-12 pt-8">
+      <div className="px-4 sm:px-6 lg:px-10 pb-12 pt-8">
         <div className="mb-6 flex items-center gap-3">
           <Button variant="ghost" size="sm" asChild>
             <Link to={`/events/${event.id}`}>
@@ -814,7 +814,7 @@ export function BudgetPage() {
 
   // Main layout
   return (
-    <div className="px-10 pb-12 pt-8">
+    <div className="px-4 sm:px-6 lg:px-10 pb-12 pt-8">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Main column */}
         <div className="space-y-6 lg:col-span-2">

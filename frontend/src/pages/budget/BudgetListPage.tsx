@@ -59,7 +59,7 @@ export function BudgetListPage() {
     [snapshots, eventById],
   )
   return (
-    <div className="px-10 pb-12 pt-8">
+    <div className="px-4 sm:px-6 lg:px-10 pb-12 pt-8">
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-text text-3xl">Your budgets</h1>

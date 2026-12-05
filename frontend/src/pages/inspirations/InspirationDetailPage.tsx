@@ -56,7 +56,7 @@ export function InspirationDetailPage() {
 
   if (inspiration === undefined) {
     return (
-      <div className="flex items-center justify-center px-10 py-24">
+      <div className="flex items-center justify-center px-4 sm:px-6 lg:px-10 py-24">
         <Spinner size="lg" />
       </div>
     )
@@ -64,7 +64,7 @@ export function InspirationDetailPage() {
 
   if (inspiration === null) {
     return (
-      <div className="px-10 py-12">
+      <div className="px-4 sm:px-6 lg:px-10 py-12">
         <EmptyState
           icon={<Sparkles className="h-6 w-6" />}
           title="Concept not found"
@@ -89,7 +89,7 @@ export function InspirationDetailPage() {
   return (
     <div className="pb-16">
       {/* Back bar */}
-      <div className="px-10 pt-8">
+      <div className="px-4 sm:px-6 lg:px-10 pt-8">
         <Button asChild variant="ghost" size="sm">
           <Link to="/inspirations">
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -103,7 +103,7 @@ export function InspirationDetailPage() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: 'easeOut' }}
-        className="px-10 pt-6"
+        className="px-4 sm:px-6 lg:px-10 pt-6"
       >
         <div className="relative overflow-hidden rounded-3xl border border-border/10 shadow-lift">
           <div className="relative h-[440px]">
@@ -134,7 +134,7 @@ export function InspirationDetailPage() {
       </motion.section>
 
       {/* Body grid */}
-      <div className="grid grid-cols-1 gap-8 px-10 pt-10 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-8 px-4 sm:px-6 lg:px-10 pt-10 lg:grid-cols-[1.4fr_1fr]">
         {/* Left: tiles + palette + inventory */}
         <div className="flex flex-col gap-8">
           <div>
