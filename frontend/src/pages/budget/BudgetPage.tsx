@@ -509,14 +509,15 @@ function LineRow({
       exit={{ opacity: 0, y: -4 }}
       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        'border-border/10 grid grid-cols-[auto_1fr_auto_auto_auto_auto] items-center gap-4 rounded-2xl border p-3 transition',
+        // Phones drop the thumbnail and subtotal columns so the item name keeps room.
+        'border-border/10 grid grid-cols-[1fr_auto_auto_auto] items-center gap-2 rounded-2xl border p-3 transition sm:grid-cols-[auto_1fr_auto_auto_auto_auto] sm:gap-4',
         dimmed && 'opacity-55',
       )}
     >
       <img
         src={item.imageUrl ?? undefined}
         alt=""
-        className="h-12 w-12 shrink-0 rounded-xl object-cover"
+        className="hidden h-12 w-12 shrink-0 rounded-xl object-cover sm:block"
       />
       <div className="min-w-0">
         <p className="text-text truncate text-sm font-semibold">{item.name}</p>
@@ -533,7 +534,7 @@ function LineRow({
           const next = Number(e.target.value)
           if (Number.isFinite(next) && next >= 0) onQty(next)
         }}
-        className="h-9 w-20 text-right text-sm tabular-nums"
+        className="h-9 w-16 px-2 text-right text-sm tabular-nums sm:w-20 sm:px-4"
       />
       <div className="text-muted/70 hidden text-right text-[11px] sm:block">
         <p className="text-[10px] font-bold uppercase tracking-widest">Subtotal</p>
