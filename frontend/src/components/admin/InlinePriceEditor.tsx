@@ -41,7 +41,7 @@ export function InlinePriceEditor({ value, onSave }: { value: number; onSave: (n
           setDraft(String(value))
           setEditing(true)
         }}
-        className="group text-text hover:text-accent inline-flex items-center gap-1.5 font-semibold tabular-nums"
+        className="group text-text hover:text-accent inline-flex min-h-9 items-center gap-1.5 font-semibold tabular-nums"
         aria-label={`Edit price, currently ${formatPKR(value)}`}
       >
         {formatPKR(value)}

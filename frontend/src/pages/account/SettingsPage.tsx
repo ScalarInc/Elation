@@ -575,7 +575,7 @@ export function SettingsPage() {
               <a
                 key={id}
                 href={`#${id}`}
-                className="bg-surface border-border/10 text-muted hover:text-text inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold"
+                className="bg-surface border-border/10 text-muted hover:text-text inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-semibold"
               >
                 <Icon className="h-3.5 w-3.5" />
                 {label}

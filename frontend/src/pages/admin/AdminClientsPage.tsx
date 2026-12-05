@@ -120,7 +120,7 @@ export function AdminClientsPage() {
                 type="button"
                 onClick={() => setFilter(f.key)}
                 className={cn(
-                  'rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide transition',
+                  'min-h-9 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition',
                   filter === f.key
                     ? 'bg-accent text-accent-fg shadow-sm'
                     : 'bg-surface text-muted border-border/10 hover:text-text border',

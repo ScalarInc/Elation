@@ -332,7 +332,7 @@ export function MoodboardViewer({ eventId, eventName }: Props) {
             type="button"
             onClick={toggleLiked}
             className={cn(
-              'border-border/15 flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition',
+              'border-border/15 flex min-h-9 items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold transition',
               liked ? 'bg-accent/15 text-accent border-accent/30' : 'bg-surface text-muted hover:text-text',
             )}
           >
@@ -524,7 +524,7 @@ function ChipPicker({
             type="button"
             onClick={() => onChange(o)}
             className={cn(
-              'rounded-full border px-3 py-1.5 text-xs font-semibold transition',
+              'min-h-9 rounded-full border px-3 py-2 text-xs font-semibold transition',
               isOn
                 ? 'bg-accent text-accent-fg border-accent'
                 : 'border-border/20 bg-surface text-muted hover:border-border/40 hover:text-text',
